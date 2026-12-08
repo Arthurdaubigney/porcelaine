@@ -13,7 +13,15 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Ceinture et bretelles : une adresse vercel.app ne doit jamais être indexée.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: ".*\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
   },
   async redirects() {
     // L'ancienne adresse vercel.app redirige vers le domaine officiel (pas de contenu dupliqué).
