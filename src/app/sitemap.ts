@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/mentions-legales", 0.2],
   ];
   return pages.map(([path, priority]) => ({
-    url: `${SITE.url}${path}`,
+    url: absoluteUrl(path),
     lastModified: now,
     changeFrequency: "monthly",
     priority,

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { JsonLd } from "./JsonLd";
-import { SITE } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[] }) {
   const items = [{ name: "Accueil", path: "/" }, ...trail];
@@ -14,7 +14,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; path: string }[]
             "@type": "ListItem",
             position: i + 1,
             name: it.name,
-            item: `${SITE.url}${it.path === "/" ? "" : it.path}`,
+            item: absoluteUrl(it.path),
           })),
         }}
       />

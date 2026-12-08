@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE } from "./site";
+import { absoluteUrl, SITE } from "./site";
 
 type PageSeo = { title: string; description: string; path: string };
 
@@ -7,11 +7,11 @@ export function pageMetadata({ title, description, path }: PageSeo): Metadata {
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: absoluteUrl(path) },
     openGraph: {
       title,
       description,
-      url: path,
+      url: absoluteUrl(path),
       siteName: SITE.name,
       locale: SITE.locale,
       type: "website",

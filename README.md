@@ -6,7 +6,7 @@ Site Next.js 15 (App Router, TypeScript, CSS pur) : pages statiques, SEO techniq
 
 ```bash
 npm install
-cp .env.example .env.local   # renseigner NEXT_PUBLIC_SITE_URL et NEXT_PUBLIC_TALLY_FORM_ID
+cp .env.example .env.local   # renseigner NEXT_PUBLIC_TALLY_FORM_ID (optionnel)
 npm run dev
 npm run build && npm start
 ```
