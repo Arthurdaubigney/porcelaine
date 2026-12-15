@@ -93,6 +93,20 @@ export default function LegalPage() {
             technique pour la collecte des réponses. Consultez sa politique de confidentialité pour plus de détails.
           </p>
           <p>
+            <strong>Mesure publicitaire (Google Ads).</strong> Si vous avez accepté les cookies de mesure
+            publicitaire, l'adresse e-mail et le numéro de téléphone saisis dans le formulaire sont transmis à Google
+            après l'envoi de votre demande, sous forme chiffrée (hachage SHA-256 effectué par la balise Google), afin de
+            mesurer l'efficacité de nos annonces, c'est-à-dire de savoir si une annonce a conduit à une demande
+            d'estimation. Ces données ne sont pas conservées par ce site et ne servent à aucune autre finalité de notre
+            part. Sans votre accord, elles ne sont pas transmises. Vous pouvez retirer votre consentement à tout moment
+            avec le lien « Gérer les cookies » en bas de page. Google LLC, société établie aux États-Unis, traite ces
+            données selon sa{" "}
+            <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">
+              politique de confidentialité
+            </a>
+            .
+          </p>
+          <p>
             Conformément au règlement (UE) 2016/679 (RGPD) et à la loi « Informatique et Libertés », vous disposez d'un
             droit d'accès, de rectification, d'effacement, d'opposition et de limitation du traitement de vos données.
             Pour l'exercer, contactez l'éditeur par e-mail à{" "}
@@ -105,7 +119,9 @@ export default function LegalPage() {
           <p>
             Le site utilise la balise Google (Google Ads, société Google LLC) pour mesurer l'efficacité des annonces
             publicitaires. Les cookies correspondants ne sont déposés qu'avec votre consentement, recueilli par le
-            bandeau affiché à votre première visite. Vous pouvez à tout moment modifier votre choix avec le lien «
+            bandeau affiché à votre première visite. Après l'envoi du formulaire, avec votre accord, l'adresse e-mail et
+            le numéro de téléphone saisis servent à la mesure publicitaire décrite dans la section « Données
+            personnelles ». Vous pouvez à tout moment modifier votre choix avec le lien «
             Gérer les cookies » en bas de page. Sans votre accord, aucune donnée de mesure n'est collectée.
           </p>
           <p>

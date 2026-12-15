@@ -7,6 +7,8 @@ import { CONSENT_KEY } from "./GoogleTag";
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
+    /** Défini par la page /merci uniquement (données en mémoire, jamais stockées). */
+    __declareUserData?: () => void;
   }
 }
 
@@ -43,6 +45,8 @@ export function CookieBanner() {
       ad_personalization: value,
       analytics_storage: value,
     });
+    if (granted) window.__declareUserData?.();
+    else window.__declareUserData = undefined;
     setOpen(false);
   }
 
