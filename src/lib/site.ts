@@ -1,6 +1,9 @@
-/** URL publique officielle (canonique, sitemap, Open Graph, données structurées). */
-const DEFAULT_SITE_URL = "https://www.maison-porcelaine.fr";
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
+/**
+ * URL publique officielle (canonique, sitemap, Open Graph, données structurées).
+ * Écrite en dur, sans variable d'environnement : aucun réglage Vercel ne peut la remplacer,
+ * donc jamais d'adresse vercel.app déclarée à Google. Sans barre finale ; voir `absoluteUrl`.
+ */
+const SITE_URL = "https://www.maison-porcelaine.fr";
 
 /**
  * Informations de l'entreprise — à adapter avant la mise en ligne.
@@ -35,6 +38,9 @@ export const LEGAL = {
     url: "https://vercel.com",
   },
 } as const;
+
+/** URL absolue officielle d'un chemin ; l'accueil garde sa barre finale : https://www.maison-porcelaine.fr/ */
+export const absoluteUrl = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`);
 
 export const ESTIMATION_HREF = "/estimation#formulaire";
 

@@ -8,7 +8,7 @@ import { DOMAINS } from "@/data/domains";
 import { creditOf, PHOTOS } from "@/data/photos";
 import { BUY_LIST, GUARANTEES, PRIORITY_SERVICES, REFERENCE_PIECES, REVIEWS, STEPS } from "@/data/content";
 import { pageMetadata } from "@/lib/seo";
-import { SITE } from "@/lib/site";
+import { absoluteUrl, SITE } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Rachat & Estimation de Porcelaine Ancienne – Gratuit",
@@ -30,7 +30,7 @@ export default function HomePage() {
               "@type": "ProfessionalService",
               "@id": `${SITE.url}/#organisation`,
               name: SITE.name,
-              url: SITE.url,
+              url: absoluteUrl("/"),
               logo: `${SITE.url}/logo.png`,
               image: `${SITE.url}/opengraph-image.png`,
               description:
@@ -50,7 +50,7 @@ export default function HomePage() {
             {
               "@type": "WebSite",
               "@id": `${SITE.url}/#website`,
-              url: SITE.url,
+              url: absoluteUrl("/"),
               name: SITE.name,
               inLanguage: "fr-FR",
               publisher: { "@id": `${SITE.url}/#organisation` },

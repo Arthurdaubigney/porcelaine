@@ -1,7 +1,6 @@
 "use client";
 
 import Script from "next/script";
-import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { SITE } from "@/lib/site";
 
@@ -25,21 +24,37 @@ type TallyFormProps = {
  */
 export function TallyForm({ formId = SITE.tallyFormId, minHeight = 560 }: TallyFormProps) {
   const id = formId.trim();
-  const router = useRouter();
 
-  // Tally prévient la page parente à l'envoi : on redirige vers /merci.
+  // Tally prévient la page parente à l'envoi : on redirige vers /merci en transmettant l'e-mail et le
+  // téléphone saisis (mesure Google Ads, voir /merci : lus, effacés de l'URL aussitôt, puis déclarés
+  // à Google seulement si le visiteur a accepté les cookies).
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
       if (e.origin !== "https://tally.so" || typeof e.data !== "string") return;
+      let message: { event?: string; payload?: { fields?: { type?: string; value?: unknown }[] } };
       try {
-        if (JSON.parse(e.data).event === "Tally.FormSubmitted") router.push("/merci");
+        message = JSON.parse(e.data);
       } catch {
-        /* message d'un autre type : ignoré */
+        return; /* message d'un autre type : ignoré */
       }
+      if (message.event !== "Tally.FormSubmitted") return;
+
+      const fields = message.payload?.fields ?? [];
+      const valueOf = (type: string) => {
+        const value = fields.find((f) => f.type === type)?.value;
+        return typeof value === "string" ? value.trim() : "";
+      };
+      const params = new URLSearchParams();
+      const email = valueOf("INPUT_EMAIL");
+      const tel = valueOf("INPUT_PHONE_NUMBER");
+      if (email) params.set("email", email);
+      if (tel) params.set("tel", tel);
+      const query = params.toString();
+      window.location.assign(query ? `/merci?${query}` : "/merci");
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [router]);
+  }, []);
 
   useEffect(() => {
     if (id && window.Tally) window.Tally.loadEmbeds();
